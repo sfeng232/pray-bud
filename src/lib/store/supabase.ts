@@ -52,7 +52,8 @@ export class SupabaseStore implements Store {
   private db: SupabaseClient;
 
   constructor(url: string, serviceKey: string) {
-    this.db = createClient(url, serviceKey, { auth: { persistSession: false } });
+    // Accept the URL as copied from anywhere in the dashboard, e.g. ".../rest/v1/": the client wants the bare origin.
+    this.db = createClient(new URL(url.trim()).origin, serviceKey.trim(), { auth: { persistSession: false } });
   }
 
   private assemble(p: PersonRow, reqs: RequestRow[], prayed: { person_id: string; date: string }[]): Person {
