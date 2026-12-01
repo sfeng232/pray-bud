@@ -1,0 +1,159 @@
+/* PrayBud: a pocket book of hours. Liturgical violet cover, a ribbon of seven days,
+   white pages of names, gold rules beside scripture, sage green for "prayed". */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #16121c);
+  --ink: light-dark(#1f1a26, #efe9f5);
+  --mute: light-dark(#6b6275, #a99fb5);
+  --line: light-dark(#e6e0ec, #2f2838);
+  --card: light-dark(#faf8fc, #1e1926);
+  --vio: light-dark(#4a2b6b, #2a1a3d);
+  --vio2: light-dark(#6d4a94, #b48fe0);
+  --on: #f6f0fb;
+  --sage: light-dark(#2f6b4f, #7cc4a0);
+  --sagebg: light-dark(#e5f2ea, #1b3328);
+  --gold: light-dark(#a8761f, #d8ad5c);
+  --err: light-dark(#a3271f, #ff8a7a);
+  --gutter: max(5vw, 16px);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--font-sans), system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+a { color: var(--vio2); }
+
+.pad {
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1140px; margin: 0 auto; }
+
+/* ── Cover band ─────────────────────────────────────────── */
+.cover {
+  background: var(--vio);
+  color: var(--on);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 24px);
+  padding-bottom: 20px;
+}
+.cover-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.cover h1 { font: 600 clamp(34px, 6vw, 48px)/1.05 var(--font-serif), Georgia, serif; letter-spacing: -0.02em; margin: 0; }
+.cover .sub { opacity: 0.85; font-size: 15px; }
+.cover .signout { background: none; border: 0; color: var(--on); opacity: 0.7; font: 500 14px var(--font-sans); cursor: pointer; padding: 8px 0; }
+.cover .signout:hover { opacity: 1; }
+
+.ribbon { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.day {
+  background: color-mix(in srgb, var(--on) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--on) 18%, transparent);
+  border-radius: 10px 10px 4px 4px;
+  padding: 8px 8px 10px;
+  color: var(--on);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.day:hover { background: color-mix(in srgb, var(--on) 16%, transparent); }
+.day.sel { background: var(--on); color: #2a1a3d; border-color: var(--on); }
+.day b { font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; gap: 4px; }
+.day .today { font-size: 11px; background: var(--gold); color: #fff; border-radius: 99px; padding: 0 6px; }
+.day i { font: 500 15px/1.2 var(--font-serif), Georgia, serif; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day i.done { text-decoration: line-through; text-decoration-color: var(--gold); opacity: 0.8; }
+.day .more { font-size: 12px; opacity: 0.75; }
+
+/* ── Tabs & layout ─────────────────────────────────────── */
+nav.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 18px 0 20px; flex-wrap: wrap; }
+nav.tabs button { font: 600 15px var(--font-sans); background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; color: var(--mute); cursor: pointer; min-height: 44px; }
+nav.tabs button.on { color: var(--vio2); border-color: var(--vio2); }
+main { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 48px); }
+
+h2 { font: 600 30px/1.1 var(--font-serif), Georgia, serif; letter-spacing: -0.01em; margin: 0 0 4px; }
+.lede { color: var(--mute); margin: 0 0 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; align-items: start; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.card.done { border-color: var(--sage); }
+.ph { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.name { font: 600 24px/1.15 var(--font-serif), Georgia, serif; margin: 0; }
+.rel { color: var(--mute); font-size: 14px; }
+
+/* ── Requests & scripture ──────────────────────────────── */
+.req { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+.req-text { margin: 0 0 6px; font-weight: 500; white-space: pre-wrap; overflow-wrap: anywhere; }
+.date { color: var(--mute); font-size: 13px; font-weight: 400; }
+.verse { border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; margin: 10px 0; font: 500 18px/1.45 var(--font-serif), Georgia, serif; }
+.verse cite { display: block; font: 600 13px var(--font-sans); color: var(--gold); font-style: normal; margin-top: 2px; }
+.quote { background: color-mix(in srgb, var(--vio2) 9%, transparent); border-radius: 8px; padding: 10px 12px; margin: 10px 0; font: italic 500 17px/1.45 var(--font-serif), Georgia, serif; }
+.quote cite { display: block; font: 500 13px var(--font-sans); font-style: normal; color: var(--mute); margin-top: 4px; }
+.prayer { font-size: 15px; margin: 10px 0 4px; }
+.prayer b { color: var(--vio2); }
+.small { font-size: 13px; color: var(--mute); }
+.answered { color: var(--sage); font-weight: 600; font-size: 14px; }
+
+/* ── Controls ──────────────────────────────────────────── */
+.btn { font: 600 14px var(--font-sans); border-radius: 8px; padding: 9px 14px; min-height: 40px; cursor: pointer; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+.btn:hover:not(:disabled) { border-color: var(--vio2); }
+.btn.pri { background: var(--vio2); border-color: var(--vio2); color: #fff; }
+.btn.ok { background: var(--sagebg); border-color: var(--sage); color: var(--sage); }
+.btn.link { border: 0; background: none; color: var(--vio2); padding: 6px 4px; min-height: 32px; }
+.btn.danger { color: var(--err); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+@media (prefers-color-scheme: dark) { .btn.pri { color: #16121c; } }
+
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+label { font-size: 14px; font-weight: 600; display: block; margin: 12px 0 4px; }
+input[type="text"], input[type="password"], input[type="time"], input[type="url"], textarea, select {
+  font: 16px var(--font-sans);
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+}
+input:focus, textarea:focus, select:focus, button:focus-visible { outline: 2px solid var(--vio2); outline-offset: 1px; }
+textarea { min-height: 72px; resize: vertical; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font: 600 13px var(--font-sans); padding: 7px 11px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); color: var(--mute); cursor: pointer; min-height: 36px; }
+.chip.on { background: var(--vio2); border-color: var(--vio2); color: #fff; }
+@media (prefers-color-scheme: dark) { .chip.on { color: #16121c; } }
+
+.empty { text-align: center; padding: 40px 16px; border: 1px dashed var(--line); border-radius: 12px; color: var(--mute); }
+.empty .name { color: var(--ink); margin-bottom: 6px; }
+.status { font-size: 14px; margin-top: 10px; min-height: 20px; }
+.status.bad { color: var(--err); }
+.status.good { color: var(--sage); }
+.banner { background: color-mix(in srgb, var(--gold) 14%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px; }
+.mono { font-family: ui-monospace, Consolas, monospace; font-size: 13px; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+details summary { cursor: pointer; color: var(--mute); font-size: 14px; margin-top: 12px; }
+footer { color: var(--mute); font-size: 13px; padding-block: 8px 32px; }
+
+/* ── Login ─────────────────────────────────────────────── */
+.login { min-height: 100svh; display: grid; place-items: center; background: var(--vio); color: var(--on); padding: 24px max(var(--gutter), env(safe-area-inset-left, 0px)); }
+.login form { width: min(100%, 380px); }
+.login h1 { font: 600 52px/1 var(--font-serif), Georgia, serif; letter-spacing: -0.02em; margin: 16px 0 6px; }
+.login p { opacity: 0.85; margin: 0 0 20px; }
+.login input { background: #fff; color: #1f1a26; border-color: transparent; }
+.login .btn.pri { background: var(--on); color: #2a1a3d; border-color: var(--on); width: 100%; margin-top: 12px; }
+.login .status.bad { color: #ffb4a8; }
+
+@media (max-width: 640px) {
+  .ribbon { gap: 3px; }
+  .day { min-height: 96px; padding: 6px 4px; border-radius: 8px 8px 3px 3px; }
+  .day i { font-size: 13px; }
+  .day b { font-size: 12px; }
+  .day .today { display: none; }
+  .day.istoday b span:first-child { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  h2 { font-size: 26px; }
+}
