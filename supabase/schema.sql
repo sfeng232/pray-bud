@@ -48,6 +48,12 @@ alter table prayer_log enable row level security;
 alter table settings enable row level security;
 alter table push_subscriptions enable row level security;
 
+-- Only the server's service-role key may use these tables through the Data API.
+-- (Works whether or not "Grant API access to new tables automatically" was ticked.)
+grant usage on schema public to service_role;
+grant select, insert, update, delete on people, requests, prayer_log, settings, push_subscriptions to service_role;
+revoke all on people, requests, prayer_log, settings, push_subscriptions from anon, authenticated;
+
 -- ─────────────────────────────────────────────────────────────────────────────
 -- Reminder scheduler (run AFTER the app is deployed).
 -- 1. Database → Extensions: enable pg_cron and pg_net.
